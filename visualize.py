@@ -37,7 +37,8 @@ def main():
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(8, 5))
-    sns.boxplot(x="rating", y="price_gbp", data=df, ax=ax, palette="Set2", order=order)
+    sns.boxplot(x="rating", y="price_gbp", data=df, ax=ax, hue="rating",
+                 palette="Set2", order=order, legend=False)
     ax.set_title("Price by Rating")
     ax.set_xlabel("Rating (stars)")
     ax.set_ylabel("Price (GBP)")
