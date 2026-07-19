@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -6,12 +8,9 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 
-DATA = "data/books.csv"
-OUTDIR = "data/figures"
-
-import os
-
-os.makedirs(OUTDIR, exist_ok=True)
+BASE = Path(__file__).resolve().parent
+DATA = BASE / "data" / "books.csv"
+OUTDIR = BASE / "data" / "figures"
 
 sns.set_style("whitegrid")
 plt.rcParams["figure.autolayout"] = True
